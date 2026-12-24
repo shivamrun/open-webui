@@ -39,6 +39,7 @@
 		'serpapi',
 		'duckduckgo',
 		'tavily',
+		'context_dev',
 		'staan',
 		'jina',
 		'bing',
@@ -97,6 +98,7 @@
 		SERPLY_API_KEY: $i18n.t('settings.admin.web.serplyApiKey.label'),
 		TAVILY_API_KEY: $i18n.t('settings.admin.web.tavilyApiKey.label'),
 		TAVILY_SEARCH_DEPTH: $i18n.t('settings.admin.web.tavilySearchDepth.label'),
+		CONTEXT_DEV_API_KEY: $i18n.t('settings.admin.web.contextDevApiKey.label'),
 		STAAN_API_KEY: $i18n.t('Staan API Key'),
 		STAAN_MARKET: $i18n.t('Market'),
 		STAAN_MAX_SNIPPETS: $i18n.t('Max Snippets'),
@@ -169,6 +171,7 @@
 		'SERPHOUSE_API_KEY',
 		'SERPLY_API_KEY',
 		'TAVILY_API_KEY',
+		'CONTEXT_DEV_API_KEY',
 		'STAAN_API_KEY',
 		'SEARCHAPI_API_KEY',
 		'SERPAPI_API_KEY',
@@ -370,6 +373,8 @@
 									<option value={engine} disabled={$config?.features?.slim}>DDGS</option>
 								{:else if engine === 'serphouse'}
 									<option value={engine}>SERPHouse</option>
+								{:else if engine === 'context_dev'}
+									<option value={engine}>Context.dev</option>
 								{:else}
 									<option value={engine}>{engine}</option>
 								{/if}
@@ -781,6 +786,20 @@
 									<option value="basic">{$i18n.t('Basic')}</option>
 									<option value="advanced">{$i18n.t('Advanced')}</option>
 								</SettingsSelect>
+							</div>
+						</div>
+					{:else if webConfig.WEB_SEARCH_ENGINE === 'context_dev'}
+						<div class="mb-2.5 flex w-full flex-col">
+							<div>
+								<div class=" self-center text-xs text-base-800 dark:text-base-200 mb-1">
+									{$i18n.t('settings.admin.web.contextDevApiKey.label')}
+								</div>
+
+								<SensitiveInput
+									variant="settings"
+									placeholder={$i18n.t('Enter Context.dev API Key')}
+									bind:value={webConfig.CONTEXT_DEV_API_KEY}
+								/>
 							</div>
 						</div>
 					{:else if webConfig.WEB_SEARCH_ENGINE === 'staan'}

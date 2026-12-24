@@ -125,6 +125,7 @@ from open_webui.retrieval.web.serpstack import search_serpstack
 from open_webui.retrieval.web.sougou import search_sougou
 from open_webui.retrieval.web.staan import search_staan
 from open_webui.retrieval.web.tavily import search_tavily
+from open_webui.retrieval.web.context_dev import search_context_dev
 from open_webui.retrieval.web.utils import get_web_loader
 from open_webui.retrieval.web.yacy import search_yacy
 from open_webui.retrieval.web.yandex import search_yandex
@@ -406,6 +407,7 @@ RETRIEVAL_CONFIG_KEYS = {
     'TAVILY_API_KEY': 'web.search.tavily_api_key',
     'TAVILY_EXTRACT_DEPTH': 'web.search.tavily_extract_depth',
     'TAVILY_SEARCH_DEPTH': 'web.search.tavily_search_depth',
+    'CONTEXT_DEV_API_KEY': 'web.search.context_dev_api_key',
     'TEXT_SPLITTER': 'rag.text_splitter',
     'TIKA_SERVER_URL': 'rag.tika_server_url',
     'TIKA_SERVER_VERSION': 'rag.tika_server_version',
@@ -773,6 +775,7 @@ async def get_rag_config(request: Request, user=Depends(get_admin_user)):
             'SERPLY_API_KEY': config['web.search.serply_api_key'],
             'DDGS_BACKEND': config['web.search.ddgs_backend'],
             'TAVILY_API_KEY': config['web.search.tavily_api_key'],
+            'CONTEXT_DEV_API_KEY': config['web.search.context_dev_api_key'],
             'STAAN_API_KEY': config['web.search.staan_api_key'],
             'STAAN_MARKET': config['web.search.staan_market'],
             'STAAN_MAX_SNIPPETS': config['web.search.staan_max_snippets'],
@@ -857,6 +860,7 @@ class WebConfig(BaseModel):
     SERPLY_API_KEY: str | None = None
     DDGS_BACKEND: str | None = None
     TAVILY_API_KEY: str | None = None
+    CONTEXT_DEV_API_KEY: str | None = None
     STAAN_API_KEY: str | None = None
     STAAN_MARKET: str | None = None
     STAAN_MAX_SNIPPETS: int | None = None
@@ -1227,6 +1231,7 @@ async def update_rag_config(request: Request, form_data: ConfigForm, user=Depend
             'SERPHOUSE_DOMAIN': config['web.search.serphouse_domain'],
             'SERPLY_API_KEY': config['web.search.serply_api_key'],
             'TAVILY_API_KEY': config['web.search.tavily_api_key'],
+            'CONTEXT_DEV_API_KEY': config['web.search.context_dev_api_key'],
             'STAAN_API_KEY': config['web.search.staan_api_key'],
             'STAAN_MARKET': config['web.search.staan_market'],
             'STAAN_MAX_SNIPPETS': config['web.search.staan_max_snippets'],
@@ -2499,6 +2504,16 @@ async def search_web(
             )
         else:
             raise Exception('No TAVILY_API_KEY found in environment variables')
+    elif engine == 'context_dev':
+        if config['web.search.context_dev_api_key']:
+            return await search_context_dev(
+                config['web.search.context_dev_api_key'],
+                query,
+                config['web.search.result_count'],
+                config['web.search.domain.filter_list'],
+            )
+        else:
+            raise Exception('No CONTEXT_DEV_API_KEY configured')
     elif engine == 'staan':
         if config['web.search.staan_api_key']:
             return await asyncio.to_thread(

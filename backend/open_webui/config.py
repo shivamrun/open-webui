@@ -1342,6 +1342,8 @@ TAVILY_EXTRACT_DEPTH = os.getenv('TAVILY_EXTRACT_DEPTH', 'basic')
 
 TAVILY_SEARCH_DEPTH = os.getenv('TAVILY_SEARCH_DEPTH', 'basic')
 
+CONTEXT_DEV_API_KEY = os.getenv('CONTEXT_DEV_API_KEY', '')
+
 STAAN_API_KEY = os.getenv('STAAN_API_KEY', '')
 
 STAAN_MARKET = os.getenv('STAAN_MARKET', 'en-us')
@@ -3328,6 +3330,7 @@ DEFAULT_CONFIG = {
     'web.search.tavily_api_key': TAVILY_API_KEY,
     'web.search.tavily_extract_depth': TAVILY_EXTRACT_DEPTH,
     'web.search.tavily_search_depth': TAVILY_SEARCH_DEPTH,
+    'web.search.context_dev_api_key': CONTEXT_DEV_API_KEY,
     'web.search.staan_api_key': STAAN_API_KEY,
     'web.search.staan_market': STAAN_MARKET,
     'web.search.staan_max_snippets': STAAN_MAX_SNIPPETS,
